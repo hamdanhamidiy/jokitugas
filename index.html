@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="hamidiy.dev — Jasa coding, pembuatan website & aplikasi, IoT, dan machine learning profesional. Kualitas industri, harga fair, respons cepat.">
+    <title>hamidiy.dev — Premium IT & Development Services</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // Mencegah flicker dengan mengecek tema sebelum body dirender
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light' || (!savedTheme && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+            document.documentElement.setAttribute('data-theme', 'light');
+        }
+    </script>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="nav" id="nav">
+        <div class="container nav__inner">
+            <a href="#" class="nav__logo">hamidiy<span>.dev</span></a>
+            <ul class="nav__menu" id="navMenu">
+                <li><a href="#layanan">Layanan</a></li>
+                <li><a href="#proses">Proses</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#harga">Harga</a></li>
+                <li><a href="#tech">Stack</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+            <div class="nav__right">
+                <button class="nav__theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <i class="fas fa-sun" id="themeIcon"></i>
+                </button>
+                <a href="https://wa.me/6281352085633" class="nav__cta" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>Hubungi Kami</span>
+                </a>
+                <button class="nav__burger" id="burger" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay">
+        <div class="mobile-overlay__inner">
+            <a href="#layanan" class="mobile-overlay__link">Layanan</a>
+            <a href="#proses" class="mobile-overlay__link">Proses</a>
+            <a href="#portfolio" class="mobile-overlay__link">Portfolio</a>
+            <a href="#harga" class="mobile-overlay__link">Harga</a>
+            <a href="#tech" class="mobile-overlay__link">Stack</a>
+            <a href="#faq" class="mobile-overlay__link">FAQ</a>
+            <a href="https://wa.me/6281352085633" class="mobile-overlay__cta" target="_blank">
+                <i class="fab fa-whatsapp"></i> Chat WhatsApp
+            </a>
+        </div>
+    </div>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+        <div class="hero__bg">
+            <div class="hero__orb hero__orb--1"></div>
+            <div class="hero__orb hero__orb--2"></div>
+            <div class="hero__lines"></div>
+        </div>
+        <div class="container hero__content">
+            <div class="hero__eyebrow anim">
+                <span class="hero__eyebrow-line"></span>
+                IT Development Profesional
+            </div>
+            <h1 class="hero__title anim ad1">
+                We Build<br>
+                <em>Digital</em> Solutions<br>
+                That Work.
+            </h1>
+            <p class="hero__desc anim ad2">
+                Jasa coding, pembuatan website &amp; aplikasi, project IoT, hingga machine learning — dikerjakan dengan standar industri, tepat waktu, harga fair.
+            </p>
+            <div class="hero__actions anim ad3">
+                <a href="https://wa.me/6281352085633?text=Halo+hamidiy.dev,+saya+ingin+konsultasi" class="btn btn--primary" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Mulai Diskusi
+                </a>
+                <a href="#portfolio" class="btn btn--outline">
+                    Lihat Portfolio
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M12 4H6M12 4V10"/></svg>
+                </a>
+            </div>
+            <div class="hero__stats anim ad4">
+                <div class="hero__stat">
+                    <h3 class="hero__stat-num">500+</h3>
+                    <p class="hero__stat-label">Project Selesai</p>
+                </div>
+                <div class="hero__stat">
+                    <h3 class="hero__stat-num">99%</h3>
+                    <p class="hero__stat-label">Client Puas</p>
+                </div>
+                <div class="hero__stat">
+                    <h3 class="hero__stat-num">&lt;24h</h3>
+                    <p class="hero__stat-label">Response Time</p>
+                </div>
+                <div class="hero__stat">
+                    <h3 class="hero__stat-num">4.9</h3>
+                    <p class="hero__stat-label">Rating</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MARQUEE ===== -->
+    <div class="marquee">
+        <div class="marquee__track">
+            <span class="marquee__item">Web Development</span>
+            <span class="marquee__sep">&bull;</span>
+            <span class="marquee__item">Mobile Apps</span>
+            <span class="marquee__sep">&bull;</span>
+            <span class="marquee__item">Machine Learning</span>
+            <span class="marquee__sep">&bull;</span>
+            <span class="marquee__item">Internet of Things</span>
+            <span class="marquee__sep">&bull;</span>
+            <span class="marquee__item">UI/UX Design</span>
+            <span class="marquee__sep">&bull;</span>
+            <span class="marquee__item">Backend API</span>
+            <span class="marquee__sep">&bull;</span>
+            <span class="marquee__item">Cloud Deploy</span>
+            <span class="marquee__sep">&bull;</span>
+            <span class="marquee__item">Database Design</span>
+            <span class="marquee__sep">&bull;</span>
+            <!-- Duplicate for seamless loop -->
+            <span class="marquee__item">Web Development</span>
+            <span class="marquee__sep">&bull;</span>
+            <span class="marquee__item">Mobile Apps</span>
+            <span class="marquee__sep">&bull;</span>
+            <span class="marquee__item">Machine Learning</span>
+            <span class="marquee__sep">&bull;</span>
+            <span class="marquee__item">Internet of Things</span>
+            <span class="marquee__sep">&bull;</span>
+            <span class="marquee__item">UI/UX Design</span>
+            <span class="marquee__sep">&bull;</span>
+            <span class="marquee__item">Backend API</span>
+            <span class="marquee__sep">&bull;</span>
+            <span class="marquee__item">Cloud Deploy</span>
+            <span class="marquee__sep">&bull;</span>
+            <span class="marquee__item">Database Design</span>
+            <span class="marquee__sep">&bull;</span>
+        </div>
+    </div>
+
+    <!-- ===== SERVICES ===== -->
+    <section id="layanan" class="section">
+        <div class="container">
+            <header class="section__header anim">
+                <p class="section__tag">Layanan</p>
+                <h2 class="section__title">Apa yang Bisa Kami <em>Kerjakan</em></h2>
+                <p class="section__desc">Dari tugas pemrograman kampus hingga sistem enterprise — kami handle dengan standar terbaik.</p>
+            </header>
+            <div class="services">
+                <article class="service anim">
+                    <div class="service__header">
+                        <span class="service__num">01</span>
+                        <div class="service__icon"><i class="fas fa-terminal"></i></div>
+                    </div>
+                    <h3 class="service__title">Joki Tugas Coding</h3>
+                    <p class="service__desc">Pengerjaan tugas pemrograman kampus &amp; sekolah. Kode bersih, terstruktur, terdokumentasi — siap presentasi.</p>
+                    <div class="service__tags">
+                        <span>Python</span><span>Java</span><span>C++</span><span>JavaScript</span><span>PHP</span><span>Go</span>
+                    </div>
+                    <div class="service__price">
+                        <span class="service__price-label">Mulai</span>
+                        <span class="service__price-value">Rp 50K</span>
+                    </div>
+                </article>
+                <article class="service anim ad1">
+                    <div class="service__header">
+                        <span class="service__num">02</span>
+                        <div class="service__icon"><i class="fas fa-window-maximize"></i></div>
+                    </div>
+                    <h3 class="service__title">Pembuatan Website</h3>
+                    <p class="service__desc">Landing page, company profile, e-commerce, dashboard, web app custom — responsive &amp; performa tinggi.</p>
+                    <div class="service__tags">
+                        <span>React</span><span>Next.js</span><span>Laravel</span><span>Vue</span><span>Tailwind</span>
+                    </div>
+                    <div class="service__price">
+                        <span class="service__price-label">Mulai</span>
+                        <span class="service__price-value">Rp 500K</span>
+                    </div>
+                </article>
+                <article class="service anim ad2">
+                    <div class="service__header">
+                        <span class="service__num">03</span>
+                        <div class="service__icon"><i class="fas fa-mobile-screen-button"></i></div>
+                    </div>
+                    <h3 class="service__title">Aplikasi Mobile</h3>
+                    <p class="service__desc">Android &amp; iOS cross-platform, native performance. Dari UI design hingga backend terintegrasi penuh.</p>
+                    <div class="service__tags">
+                        <span>Flutter</span><span>React Native</span><span>Kotlin</span><span>Swift</span>
+                    </div>
+                    <div class="service__price">
+                        <span class="service__price-label">Mulai</span>
+                        <span class="service__price-value">Rp 750K</span>
+                    </div>
+                </article>
+                <article class="service anim">
+                    <div class="service__header">
+                        <span class="service__num">04</span>
+                        <div class="service__icon"><i class="fas fa-brain"></i></div>
+                    </div>
+                    <h3 class="service__title">Machine Learning</h3>
+                    <p class="service__desc">Model ML, deep learning, NLP, computer vision, data analysis — akurasi tinggi, dokumentasi lengkap.</p>
+                    <div class="service__tags">
+                        <span>TensorFlow</span><span>PyTorch</span><span>Scikit-learn</span><span>Pandas</span><span>Keras</span>
+                    </div>
+                    <div class="service__price">
+                        <span class="service__price-label">Mulai</span>
+                        <span class="service__price-value">Rp 150K</span>
+                    </div>
+                </article>
+                <article class="service anim ad1">
+                    <div class="service__header">
+                        <span class="service__num">05</span>
+                        <div class="service__icon"><i class="fas fa-microchip"></i></div>
+                    </div>
+                    <h3 class="service__title">Project IoT</h3>
+                    <p class="service__desc">Sensor integration, mikrokontroler programming, monitoring system, smart home &amp; automation project.</p>
+                    <div class="service__tags">
+                        <span>Arduino</span><span>ESP32</span><span>Raspberry Pi</span><span>MQTT</span><span>Blynk</span>
+                    </div>
+                    <div class="service__price">
+                        <span class="service__price-label">Mulai</span>
+                        <span class="service__price-value">Rp 200K</span>
+                    </div>
+                </article>
+                <article class="service anim ad2">
+                    <div class="service__header">
+                        <span class="service__num">06</span>
+                        <div class="service__icon"><i class="fas fa-server"></i></div>
+                    </div>
+                    <h3 class="service__title">Backend &amp; API</h3>
+                    <p class="service__desc">REST &amp; GraphQL API, database architecture, server setup, cloud deployment &amp; DevOps pipeline.</p>
+                    <div class="service__tags">
+                        <span>Node.js</span><span>Express</span><span>FastAPI</span><span>PostgreSQL</span><span>MongoDB</span>
+                    </div>
+                    <div class="service__price">
+                        <span class="service__price-label">Mulai</span>
+                        <span class="service__price-value">Rp 200K</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROCESS ===== -->
+    <section id="proses" class="section section--alt">
+        <div class="container">
+            <header class="section__header anim">
+                <p class="section__tag">Cara Kerja</p>
+                <h2 class="section__title">Empat Langkah <em>Simpel</em></h2>
+                <p class="section__desc">Proses transparan dari awal sampai akhir — tanpa ribet.</p>
+            </header>
+            <div class="process">
+                <article class="process__card anim">
+                    <div class="process__index">01</div>
+                    <div class="process__content">
+                        <h3>Konsultasi Gratis</h3>
+                        <p>Kirim detail tugas / spek project via WhatsApp. Kami analisa dan berikan estimasi harga serta timeline pengerjaan.</p>
+                    </div>
+                </article>
+                <article class="process__card anim ad1">
+                    <div class="process__index">02</div>
+                    <div class="process__content">
+                        <h3>Deal &amp; DP 50%</h3>
+                        <p>Sepakat harga? Bayar DP 50% via transfer bank atau e-wallet. Pengerjaan dimulai setelah konfirmasi masuk.</p>
+                    </div>
+                </article>
+                <article class="process__card anim ad2">
+                    <div class="process__index">03</div>
+                    <div class="process__content">
+                        <h3>Pengerjaan &amp; Update</h3>
+                        <p>Tim mengerjakan dengan standar best practice. Update progress berkala via chat agar Anda selalu informed.</p>
+                    </div>
+                </article>
+                <article class="process__card anim ad3">
+                    <div class="process__index">04</div>
+                    <div class="process__content">
+                        <h3>Review &amp; Serah Terima</h3>
+                        <p>Review hasil, revisi gratis sesuai paket. Setelah approved — pelunasan dan serah terima source code.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PORTFOLIO ===== -->
+    <section id="portfolio" class="section">
+        <div class="container">
+            <header class="section__header anim">
+                <p class="section__tag">Portfolio</p>
+                <h2 class="section__title">Project <em>Terbaru</em></h2>
+                <p class="section__desc">Project pilihan yang telah kami selesaikan untuk client.</p>
+            </header>
+            <div class="portfolio">
+                <a href="project-detail.html?id=1" class="portfolio__card anim">
+                    <div class="portfolio__visual">
+                        <div class="portfolio__pattern portfolio__pattern--1"></div>
+                        <span class="portfolio__badge">Fullstack</span>
+                        <i class="fas fa-cart-shopping portfolio__icon"></i>
+                        <div class="portfolio__hover-arrow">
+                            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M12 4H6M12 4V10"/></svg>
+                        </div>
+                    </div>
+                    <div class="portfolio__body">
+                        <h3>E-Commerce Platform</h3>
+                        <p>Marketplace lengkap: payment gateway, real-time inventory, admin dashboard, dan analytics terintegrasi.</p>
+                        <div class="portfolio__tags"><span>Next.js</span><span>Node.js</span><span>MongoDB</span><span>Stripe</span></div>
+                    </div>
+                </a>
+                <a href="project-detail.html?id=2" class="portfolio__card anim ad1">
+                    <div class="portfolio__visual">
+                        <div class="portfolio__pattern portfolio__pattern--2"></div>
+                        <span class="portfolio__badge">IoT</span>
+                        <i class="fas fa-temperature-half portfolio__icon"></i>
+                        <div class="portfolio__hover-arrow">
+                            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M12 4H6M12 4V10"/></svg>
+                        </div>
+                    </div>
+                    <div class="portfolio__body">
+                        <h3>Smart Greenhouse Monitoring</h3>
+                        <p>Monitoring suhu, kelembaban &amp; soil moisture real-time. Notifikasi otomatis via Telegram &amp; web dashboard.</p>
+                        <div class="portfolio__tags"><span>ESP32</span><span>MQTT</span><span>React</span><span>Firebase</span></div>
+                    </div>
+                </a>
+                <a href="project-detail.html?id=3" class="portfolio__card anim">
+                    <div class="portfolio__visual">
+                        <div class="portfolio__pattern portfolio__pattern--3"></div>
+                        <span class="portfolio__badge">Machine Learning</span>
+                        <i class="fas fa-chart-line portfolio__icon"></i>
+                        <div class="portfolio__hover-arrow">
+                            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M12 4H6M12 4V10"/></svg>
+                        </div>
+                    </div>
+                    <div class="portfolio__body">
+                        <h3>Prediksi Harga Saham — LSTM</h3>
+                        <p>Model deep learning time-series akurasi 94%. Dashboard visualisasi interaktif berbasis web responsive.</p>
+                        <div class="portfolio__tags"><span>Python</span><span>TensorFlow</span><span>Flask</span><span>Plotly</span></div>
+                    </div>
+                </a>
+                <a href="project-detail.html?id=4" class="portfolio__card anim ad1">
+                    <div class="portfolio__visual">
+                        <div class="portfolio__pattern portfolio__pattern--4"></div>
+                        <span class="portfolio__badge">Web App</span>
+                        <i class="fas fa-hospital portfolio__icon"></i>
+                        <div class="portfolio__hover-arrow">
+                            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M12 4H6M12 4V10"/></svg>
+                        </div>
+                    </div>
+                    <div class="portfolio__body">
+                        <h3>Sistem Informasi Klinik</h3>
+                        <p>Manajemen pasien, rekam medis elektronik, antrian otomatis, laporan keuangan terintegrasi.</p>
+                        <div class="portfolio__tags"><span>Laravel</span><span>MySQL</span><span>Livewire</span><span>Chart.js</span></div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRICING ===== -->
+    <section id="harga" class="section section--alt">
+        <div class="container">
+            <header class="section__header anim">
+                <p class="section__tag">Harga</p>
+                <h2 class="section__title">Transparan &amp; <em>Fair</em></h2>
+                <p class="section__desc">Semua paket termasuk revisi dan source code lengkap. Tanpa hidden fee.</p>
+            </header>
+            <div class="pricing">
+                <article class="pricing__card anim">
+                    <div class="pricing__head">
+                        <h3>Tugas Basic</h3>
+                        <p class="pricing__subtitle">Tugas coding sederhana</p>
+                    </div>
+                    <div class="pricing__amount">
+                        <span class="pricing__value">50K</span>
+                        <span class="pricing__range">— 200K</span>
+                    </div>
+                    <p class="pricing__note">per tugas</p>
+                    <ul class="pricing__features">
+                        <li><span class="pricing__check"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5L6.5 12L13 4"/></svg></span>Tugas pemrograman dasar</li>
+                        <li><span class="pricing__check"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5L6.5 12L13 4"/></svg></span>Penjelasan kode lengkap</li>
+                        <li><span class="pricing__check"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5L6.5 12L13 4"/></svg></span>1x revisi gratis</li>
+                        <li><span class="pricing__check"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5L6.5 12L13 4"/></svg></span>Selesai 1–3 hari</li>
+                    </ul>
+                    <button class="pricing__btn" onclick="window.open('https://wa.me/6281352085633?text=Halo,+saya+tertarik+paket+Tugas+Basic','_blank')">Pesan Sekarang</button>
+                </article>
+                <article class="pricing__card pricing__card--featured anim ad1">
+                    <span class="pricing__popular">Populer</span>
+                    <div class="pricing__head">
+                        <h3>Project Standard</h3>
+                        <p class="pricing__subtitle">Website, app, ML, atau IoT</p>
+                    </div>
+                    <div class="pricing__amount">
+                        <span class="pricing__value">500K</span>
+                        <span class="pricing__range">— 2Jt</span>
+                    </div>
+                    <p class="pricing__note">per project</p>
+                    <ul class="pricing__features">
+                        <li><span class="pricing__check"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5L6.5 12L13 4"/></svg></span>Website / App / ML / IoT</li>
+                        <li><span class="pricing__check"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5L6.5 12L13 4"/></svg></span>Desain UI/UX modern</li>
+                        <li><span class="pricing__check"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5L6.5 12L13 4"/></svg></span>Source code + dokumentasi</li>
+                        <li><span class="pricing__check"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5L6.5 12L13 4"/></svg></span>3x revisi gratis</li>
+                        <li><span class="pricing__check"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5L6.5 12L13 4"/></svg></span>Selesai 5–14 hari</li>
+                    </ul>
+                    <button class="pricing__btn" onclick="window.open('https://wa.me/6281352085633?text=Halo,+saya+tertarik+paket+Project+Standard','_blank')">Pesan Sekarang</button>
+                </article>
+                <article class="pricing__card anim ad2">
+                    <div class="pricing__head">
+                        <h3>Enterprise</h3>
+                        <p class="pricing__subtitle">Sistem besar &amp; kompleks</p>
+                    </div>
+                    <div class="pricing__amount">
+                        <span class="pricing__value">Custom</span>
+                    </div>
+                    <p class="pricing__note">harga negotiable</p>
+                    <ul class="pricing__features">
+                        <li><span class="pricing__check"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5L6.5 12L13 4"/></svg></span>Fullstack system berskala</li>
+                        <li><span class="pricing__check"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5L6.5 12L13 4"/></svg></span>Dedicated developer</li>
+                        <li><span class="pricing__check"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5L6.5 12L13 4"/></svg></span>Maintenance &amp; support</li>
+                        <li><span class="pricing__check"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5L6.5 12L13 4"/></svg></span>Unlimited revisi</li>
+                        <li><span class="pricing__check"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5L6.5 12L13 4"/></svg></span>Timeline fleksibel</li>
+                    </ul>
+                    <button class="pricing__btn" onclick="window.open('https://wa.me/6281352085633?text=Halo,+saya+ingin+konsultasi+paket+Enterprise','_blank')">Konsultasi Dulu</button>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TECH STACK ===== -->
+    <section id="tech" class="section">
+        <div class="container">
+            <header class="section__header anim">
+                <p class="section__tag">Tech Stack</p>
+                <h2 class="section__title">Teknologi <em>Andalan</em></h2>
+            </header>
+            <div class="tech anim">
+                <div class="tech__group">
+                    <p class="tech__label">Frontend</p>
+                    <div class="tech__row">
+                        <span class="tech__pill"><i class="fab fa-react"></i> React</span>
+                        <span class="tech__pill"><i class="fab fa-vuejs"></i> Vue.js</span>
+                        <span class="tech__pill">Next.js</span>
+                        <span class="tech__pill"><i class="fab fa-angular"></i> Angular</span>
+                        <span class="tech__pill"><i class="fab fa-html5"></i> HTML5</span>
+                        <span class="tech__pill">Tailwind CSS</span>
+                        <span class="tech__pill"><i class="fab fa-js"></i> TypeScript</span>
+                    </div>
+                </div>
+                <div class="tech__group">
+                    <p class="tech__label">Backend &amp; Database</p>
+                    <div class="tech__row">
+                        <span class="tech__pill"><i class="fab fa-node-js"></i> Node.js</span>
+                        <span class="tech__pill"><i class="fab fa-laravel"></i> Laravel</span>
+                        <span class="tech__pill"><i class="fab fa-python"></i> FastAPI / Django</span>
+                        <span class="tech__pill">PostgreSQL</span>
+                        <span class="tech__pill">MongoDB</span>
+                        <span class="tech__pill"><i class="fas fa-fire"></i> Firebase</span>
+                        <span class="tech__pill">Supabase</span>
+                    </div>
+                </div>
+                <div class="tech__group">
+                    <p class="tech__label">Mobile &amp; IoT</p>
+                    <div class="tech__row">
+                        <span class="tech__pill">Flutter</span>
+                        <span class="tech__pill"><i class="fab fa-react"></i> React Native</span>
+                        <span class="tech__pill"><i class="fab fa-android"></i> Kotlin</span>
+                        <span class="tech__pill"><i class="fas fa-microchip"></i> Arduino</span>
+                        <span class="tech__pill">ESP32</span>
+                        <span class="tech__pill">Raspberry Pi</span>
+                        <span class="tech__pill">MQTT</span>
+                    </div>
+                </div>
+                <div class="tech__group">
+                    <p class="tech__label">AI, ML &amp; DevOps</p>
+                    <div class="tech__row">
+                        <span class="tech__pill"><i class="fab fa-python"></i> TensorFlow</span>
+                        <span class="tech__pill">PyTorch</span>
+                        <span class="tech__pill">Scikit-learn</span>
+                        <span class="tech__pill">Pandas</span>
+                        <span class="tech__pill"><i class="fab fa-docker"></i> Docker</span>
+                        <span class="tech__pill"><i class="fab fa-git-alt"></i> Git</span>
+                        <span class="tech__pill"><i class="fab fa-aws"></i> AWS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section id="testimoni" class="section section--alt">
+        <div class="container">
+            <header class="section__header anim">
+                <p class="section__tag">Testimoni</p>
+                <h2 class="section__title">Apa Kata <em>Mereka</em></h2>
+            </header>
+            <div class="testimonials">
+                <article class="testimonial anim">
+                    <div class="testimonial__stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <blockquote class="testimonial__quote">"Kode sangat rapi dan terdokumentasi dengan baik. Dosen saya memuji kualitas coding-nya. Nilai A tanpa revisi!"</blockquote>
+                    <div class="testimonial__author">
+                        <div class="testimonial__avatar">R</div>
+                        <div>
+                            <p class="testimonial__name">Rafi Andhika</p>
+                            <p class="testimonial__role">Mahasiswa Teknik Informatika</p>
+                        </div>
+                    </div>
+                </article>
+                <article class="testimonial anim ad1">
+                    <div class="testimonial__stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <blockquote class="testimonial__quote">"Website bisnis kami terlihat sangat premium dan profesional. Loading cepat, desain modern, client kami juga impressed."</blockquote>
+                    <div class="testimonial__author">
+                        <div class="testimonial__avatar">S</div>
+                        <div>
+                            <p class="testimonial__name">Sarah Maharani</p>
+                            <p class="testimonial__role">Owner UMKM Fashion</p>
+                        </div>
+                    </div>
+                </article>
+                <article class="testimonial anim ad2">
+                    <div class="testimonial__stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <blockquote class="testimonial__quote">"Project IoT smart greenhouse saya berjalan sempurna. Sensor monitoring real-time dan dashboard-nya sangat informatif."</blockquote>
+                    <div class="testimonial__author">
+                        <div class="testimonial__avatar">A</div>
+                        <div>
+                            <p class="testimonial__name">Ahmad Fauzi</p>
+                            <p class="testimonial__role">Mahasiswa Teknik Elektro</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section id="faq" class="section">
+        <div class="container">
+            <header class="section__header anim">
+                <p class="section__tag">FAQ</p>
+                <h2 class="section__title">Pertanyaan <em>Umum</em></h2>
+            </header>
+            <div class="faq">
+                <div class="faq__item anim">
+                    <button class="faq__question" onclick="toggleFaq(this)">
+                        <span>Berapa lama waktu pengerjaan?</span>
+                        <span class="faq__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="8" y1="3" x2="8" y2="13"/><line x1="3" y1="8" x2="13" y2="8"/></svg></span>
+                    </button>
+                    <div class="faq__answer"><p>Tugas sederhana 1–3 hari, project website/app/IoT 5–14 hari, dan project besar bisa disesuaikan timeline-nya sesuai diskusi.</p></div>
+                </div>
+                <div class="faq__item anim ad1">
+                    <button class="faq__question" onclick="toggleFaq(this)">
+                        <span>Apakah ada garansi revisi?</span>
+                        <span class="faq__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="8" y1="3" x2="8" y2="13"/><line x1="3" y1="8" x2="13" y2="8"/></svg></span>
+                    </button>
+                    <div class="faq__answer"><p>Ya, setiap paket sudah termasuk revisi gratis. Kami pastikan output sesuai dengan requirement yang disepakati di awal project.</p></div>
+                </div>
+                <div class="faq__item anim ad2">
+                    <button class="faq__question" onclick="toggleFaq(this)">
+                        <span>Bagaimana metode pembayarannya?</span>
+                        <span class="faq__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="8" y1="3" x2="8" y2="13"/><line x1="3" y1="8" x2="13" y2="8"/></svg></span>
+                    </button>
+                    <div class="faq__answer"><p>Transfer bank (BCA, BRI, Mandiri), e-wallet (GoPay, OVO, Dana, ShopeePay), atau QRIS. Sistem DP 50% di awal, 50% setelah project disetujui.</p></div>
+                </div>
+                <div class="faq__item anim ad3">
+                    <button class="faq__question" onclick="toggleFaq(this)">
+                        <span>Apakah kerahasiaan data terjamin?</span>
+                        <span class="faq__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="8" y1="3" x2="8" y2="13"/><line x1="3" y1="8" x2="13" y2="8"/></svg></span>
+                    </button>
+                    <div class="faq__answer"><p>Tentu. Identitas dan data client dijaga ketat. Semua project dikerjakan private, dan NDA bisa disediakan jika diperlukan.</p></div>
+                </div>
+                <div class="faq__item anim ad4">
+                    <button class="faq__question" onclick="toggleFaq(this)">
+                        <span>Bisa request teknologi tertentu?</span>
+                        <span class="faq__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="8" y1="3" x2="8" y2="13"/><line x1="3" y1="8" x2="13" y2="8"/></svg></span>
+                    </button>
+                    <div class="faq__answer"><p>Tentu! Anda bebas tentukan stack teknologi sesuai kebutuhan. Konsultasikan preferensi Anda via WhatsApp.</p></div>
+                </div>
+                <div class="faq__item anim ad5">
+                    <button class="faq__question" onclick="toggleFaq(this)">
+                        <span>Apakah bisa handle project IoT hardware?</span>
+                        <span class="faq__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="8" y1="3" x2="8" y2="13"/><line x1="3" y1="8" x2="13" y2="8"/></svg></span>
+                    </button>
+                    <div class="faq__answer"><p>Ya! Kami handle dari firmware coding, sensor integration, komunikasi MQTT, hingga dashboard monitoring berbasis web atau mobile app.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta__inner anim">
+                <p class="section__tag" style="justify-content:center">Let's Talk</p>
+                <h2 class="cta__title">Punya Project?<br>Mari <em>Berdiskusi.</em></h2>
+                <p class="cta__desc">Konsultasi gratis, respons cepat, kualitas terjamin. Kami siap membantu kapanpun.</p>
+                <div class="cta__actions">
+                    <a href="https://wa.me/6281352085633?text=Halo+hamidiy.dev,+saya+ingin+konsultasi+project" class="btn btn--primary" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Chat WhatsApp
+                    </a>
+                    <a href="mailto:hello@hamidiy.dev" class="btn btn--outline">
+                        <i class="fas fa-envelope"></i> Email Kami
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer__brand">
+                    <div class="footer__logo">hamidiy<span>.dev</span></div>
+                    <p>Premium IT &amp; development services untuk mahasiswa, startup, dan bisnis. Kualitas industri, harga bersahabat.</p>
+                </div>
+                <div class="footer__col">
+                    <h4>Layanan</h4>
+                    <ul>
+                        <li><a href="#layanan">Joki Tugas Coding</a></li>
+                        <li><a href="#layanan">Pembuatan Website</a></li>
+                        <li><a href="#layanan">Aplikasi Mobile</a></li>
+                        <li><a href="#layanan">Machine Learning</a></li>
+                        <li><a href="#layanan">Project IoT</a></li>
+                    </ul>
+                </div>
+                <div class="footer__col">
+                    <h4>Navigasi</h4>
+                    <ul>
+                        <li><a href="#proses">Cara Kerja</a></li>
+                        <li><a href="#portfolio">Portfolio</a></li>
+                        <li><a href="#harga">Harga</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer__col">
+                    <h4>Kontak</h4>
+                    <ul>
+                        <li><a href="https://wa.me/6281352085633" target="_blank">WhatsApp</a></li>
+                        <li><a href="mailto:hello@hamidiy.dev">hello@hamidiy.dev</a></li>
+                        <li><a href="https://instagram.com/hamidiy.dev" target="_blank">Instagram</a></li>
+                        <li><a href="https://github.com/hamidiy" target="_blank">GitHub</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <span>&copy; 2026 hamidiy.dev</span>
+                <div class="footer__socials">
+                    <a href="https://instagram.com/hamidiy.dev" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://github.com/hamidiy" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://wa.me/6281352085633" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://t.me/hamidiydev" target="_blank" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+                    <a href="https://linkedin.com/in/hamidiy" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script>
+    // Navbar scroll
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+        nav.classList.toggle('nav--scrolled', window.scrollY > 60);
+    });
+
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    
+    // Set initial icon based on current theme from the head script
+    if (document.documentElement.getAttribute('data-theme') === 'light') {
+        themeIcon.classList.replace('fa-sun', 'fa-moon');
+    }
+
+    themeToggle.addEventListener('click', () => {
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        if (isLight) {
+            document.documentElement.removeAttribute('data-theme');
+            localStorage.setItem('theme', 'dark');
+            themeIcon.classList.replace('fa-moon', 'fa-sun');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+            localStorage.setItem('theme', 'light');
+            themeIcon.classList.replace('fa-sun', 'fa-moon');
+        }
+    });
+
+    // Burger menu
+    const burger = document.getElementById('burger');
+    const overlay = document.getElementById('mobileOverlay');
+    burger.addEventListener('click', () => {
+        burger.classList.toggle('active');
+        overlay.classList.toggle('open');
+        document.body.style.overflow = overlay.classList.contains('open') ? 'hidden' : '';
+    });
+    overlay.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            burger.classList.remove('active');
+            overlay.classList.remove('open');
+            document.body.style.overflow = '';
+        });
+    });
+
+    // FAQ toggle
+    function toggleFaq(btn) {
+        const answer = btn.nextElementSibling;
+        const isActive = btn.classList.contains('active');
+        document.querySelectorAll('.faq__question').forEach(q => {
+            q.classList.remove('active');
+            q.nextElementSibling.style.maxHeight = null;
+        });
+        if (!isActive) {
+            btn.classList.add('active');
+            answer.style.maxHeight = answer.scrollHeight + 'px';
+        }
+    }
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.06, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.anim').forEach(el => observer.observe(el));
+
+    // Counter animation
+    function animateCounter(el, end, duration) {
+        const text = el.innerText;
+        const suffix = text.replace(/[0-9.]/g, '');
+        const hasDecimal = text.includes('.');
+        let start = null;
+        function step(ts) {
+            if (!start) start = ts;
+            const progress = Math.min((ts - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const current = end * eased;
+            el.innerText = (hasDecimal ? current.toFixed(1) : Math.floor(current)) + suffix;
+            if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+    }
+    const statsObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                document.querySelectorAll('.hero__stat-num').forEach(h => {
+                    const num = parseFloat(h.innerText);
+                    if (!isNaN(num)) animateCounter(h, num, 1600);
+                });
+                statsObserver.disconnect();
+            }
+        });
+    }, { threshold: 0.3 });
+    const statsEl = document.querySelector('.hero__stats');
+    if (statsEl) statsObserver.observe(statsEl);
+    </script>
+</body>
+</html>

@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Detail project portfolio hamidiy.dev — Premium IT & Development Services">
+    <title>Project Detail — hamidiy.dev</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ===== PROJECT DETAIL — EXTRA STYLES ===== */
+        .detail-nav {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            z-index: 1000;
+            padding: 16px 0;
+            background: var(--nav-bg);
+            backdrop-filter: blur(28px) saturate(1.6);
+            -webkit-backdrop-filter: blur(28px) saturate(1.6);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .detail-nav__inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .detail-nav__back {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--text-3);
+            transition: color 0.3s var(--ease);
+            padding: 8px 16px 8px 10px;
+            border-radius: var(--r-sm);
+            border: 1px solid var(--border);
+            background: var(--glass);
+        }
+
+        .detail-nav__back:hover {
+            color: var(--text-1);
+            border-color: var(--accent-border);
+            background: var(--accent-subtle);
+        }
+
+        .detail-nav__back i {
+            font-size: 0.78rem;
+            transition: transform 0.3s var(--ease);
+        }
+
+        .detail-nav__back:hover i {
+            transform: translateX(-3px);
+        }
+
+        .detail-nav__logo {
+            font-family: var(--f-serif);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-1);
+            letter-spacing: -0.3px;
+        }
+
+        .detail-nav__logo span {
+            font-weight: 400;
+            font-style: italic;
+            color: var(--accent);
+            opacity: 0.8;
+        }
+
+        .detail-nav__cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #fff;
+            background: var(--accent);
+            border-radius: var(--r-sm);
+            transition: all 0.35s var(--ease);
+            box-shadow: 0 2px 16px rgba(91, 120, 245, 0.22);
+        }
+
+        .detail-nav__cta:hover {
+            background: var(--accent-dim);
+            transform: translateY(-1px);
+        }
+
+        .detail-nav__right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* ===== HERO DETAIL ===== */
+        .detail-hero {
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .detail-hero__bg {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .detail-hero__orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(130px);
+        }
+
+        .detail-hero__orb--1 {
+            width: 600px; height: 400px;
+            top: -10%; right: -8%;
+            background: radial-gradient(circle, rgba(91, 120, 245, 0.12), transparent 65%);
+            animation: orbDrift 20s ease-in-out infinite;
+        }
+
+        .detail-hero__orb--2 {
+            width: 400px; height: 300px;
+            bottom: 0%; left: -5%;
+            background: radial-gradient(circle, rgba(91, 120, 245, 0.06), transparent 65%);
+            animation: orbDrift 20s ease-in-out infinite reverse;
+        }
+
+        .detail-hero__content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .detail-hero__breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--f-mono);
+            font-size: 0.72rem;
+            color: var(--text-4);
+            margin-bottom: 28px;
+        }
+
+        .detail-hero__breadcrumb a {
+            color: var(--text-4);
+            transition: color 0.3s;
+        }
+
+        .detail-hero__breadcrumb a:hover { color: var(--accent); }
+
+        .detail-hero__breadcrumb i {
+            font-size: 0.6rem;
+            color: var(--text-5);
+        }
+
+        .detail-hero__badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--f-mono);
+            font-size: 0.68rem;
+            color: var(--accent);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            padding: 6px 14px 6px 10px;
+            border: 1px solid var(--accent-border);
+            border-radius: 100px;
+            background: var(--accent-subtle);
+            width: fit-content;
+        }
+
+        .detail-hero__badge-dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.7); }
+        }
+
+        .detail-hero__title {
+            font-family: var(--f-serif);
+            font-size: clamp(2rem, 4.5vw, 3.8rem);
+            font-weight: 700;
+            color: var(--text-1);
+            line-height: 1.1;
+            letter-spacing: -1.2px;
+            margin-bottom: 20px;
+        }
+
+        .detail-hero__desc {
+            font-size: 1.05rem;
+            color: var(--text-2);
+            line-height: 1.85;
+            max-width: 640px;
+            margin-bottom: 36px;
+            font-weight: 400;
+        }
+
+        .detail-hero__meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+
+        .detail-meta-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: var(--r-sm);
+            background: var(--glass);
+            border: 1px solid var(--border);
+            font-size: 0.8rem;
+            color: var(--text-2);
+            font-family: var(--f-sans);
+        }
+
+        .detail-meta-chip i {
+            font-size: 0.78rem;
+            color: var(--accent);
+        }
+
+        .detail-hero__actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* ===== VISUAL BANNER ===== */
+        .detail-visual {
+            border-radius: var(--r-xl);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            margin: 60px 0;
+            height: 460px;
+            position: relative;
+            background: var(--bg-2);
+        }
+
+        .detail-visual__inner {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .detail-visual__pattern {
+            position: absolute;
+            inset: 0;
+        }
+
+        .detail-visual__icon {
+            font-size: 6rem;
+            color: rgba(91, 120, 245, 0.12);
+            position: relative;
+            z-index: 2;
+            transition: all 0.5s var(--ease);
+        }
+
+        .detail-visual:hover .detail-visual__icon {
+            color: rgba(91, 120, 245, 0.22);
+            transform: scale(1.06);
+        }
+
+        .detail-visual__overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 50%, var(--bg-0) 100%);
+            z-index: 3;
+        }
+
+        .detail-visual__label {
+            position: absolute;
+            bottom: 24px;
+            left: 28px;
+            z-index: 4;
+            font-family: var(--f-mono);
+            font-size: 0.68rem;
+            color: var(--text-4);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .detail-visual__badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 4;
+            padding: 6px 16px;
+            border-radius: 8px;
+            background: rgba(91, 120, 245, 0.12);
+            border: 1px solid var(--accent-border);
+            font-family: var(--f-mono);
+            font-size: 0.68rem;
+            color: var(--accent);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        /* ===== CONTENT GRID ===== */
+        .detail-body {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 40px;
+            margin-bottom: 80px;
+            align-items: start;
+        }
+
+        .detail-section {
+            margin-bottom: 52px;
+        }
+
+        .detail-section__title {
+            font-family: var(--f-serif);
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-1);
+            margin-bottom: 18px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .detail-section__title::before {
+            content: '';
+            width: 3px;
+            height: 20px;
+            border-radius: 2px;
+            background: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .detail-section p {
+            font-size: 0.93rem;
+            color: var(--text-2);
+            line-height: 1.9;
+            margin-bottom: 14px;
+            font-weight: 400;
+        }
+
+        .detail-features {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .detail-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 16px 20px;
+            border-radius: var(--r-md);
+            background: var(--bg-2);
+            border: 1px solid var(--border);
+            transition: all 0.4s var(--ease);
+        }
+
+        .detail-feature:hover {
+            border-color: var(--accent-border);
+            background: var(--bg-3);
+        }
+
+        .detail-feature__icon {
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            border-radius: var(--r-sm);
+            background: var(--accent-subtle);
+            border: 1px solid var(--accent-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 0.85rem;
+        }
+
+        .detail-feature__text h4 {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-1);
+            margin-bottom: 4px;
+        }
+
+        .detail-feature__text p {
+            font-size: 0.8rem;
+            color: var(--text-3);
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .detail-sidebar {
+            position: sticky;
+            top: 90px;
+        }
+
+        .detail-card {
+            background: var(--bg-2);
+            border: 1px solid var(--border);
+            border-radius: var(--r-lg);
+            padding: 28px;
+            margin-bottom: 16px;
+        }
+
+        .detail-card__title {
+            font-family: var(--f-mono);
+            font-size: 0.64rem;
+            color: var(--accent);
+            opacity: 0.7;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .detail-card__title::before {
+            content: '';
+            width: 5px; height: 5px;
+            border-radius: 50%;
+            background: var(--accent);
+            opacity: 0.6;
+        }
+
+        .detail-tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .detail-tech-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 14px;
+            border-radius: var(--r-sm);
+            background: var(--glass);
+            border: 1px solid var(--border);
+            font-family: var(--f-mono);
+            font-size: 0.72rem;
+            color: var(--text-3);
+            transition: all 0.3s var(--ease);
+        }
+
+        .detail-tech-pill:hover {
+            border-color: var(--accent-border);
+            color: var(--accent);
+            background: var(--accent-subtle);
+        }
+
+        .detail-info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.83rem;
+        }
+
+        .detail-info-row:last-child { border-bottom: none; }
+
+        .detail-info-row .label {
+            color: var(--text-4);
+            font-family: var(--f-mono);
+            font-size: 0.74rem;
+        }
+
+        .detail-info-row .value {
+            color: var(--text-1);
+            font-weight: 600;
+        }
+
+        .detail-sidebar__cta {
+            width: 100%;
+            padding: 14px;
+            border-radius: var(--r-md);
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: var(--f-sans);
+            border: none;
+            transition: all 0.4s var(--ease);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 20px rgba(91, 120, 245, 0.28);
+            text-decoration: none;
+            letter-spacing: 0.1px;
+        }
+
+        .detail-sidebar__cta:hover {
+            background: var(--accent-dim);
+            box-shadow: 0 8px 32px rgba(91, 120, 245, 0.42);
+            transform: translateY(-2px);
+        }
+
+        /* ===== RELATED PROJECTS ===== */
+        .related {
+            padding: 72px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .related__header {
+            margin-bottom: 36px;
+        }
+
+        .related__title {
+            font-family: var(--f-serif);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-1);
+            letter-spacing: -0.7px;
+        }
+
+        .related__grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .related__card {
+            border: 1px solid var(--border);
+            border-radius: var(--r-lg);
+            background: var(--bg-2);
+            overflow: hidden;
+            transition: all 0.4s var(--ease);
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .related__card:hover {
+            border-color: var(--accent-border);
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.25);
+        }
+
+        .related__visual {
+            height: 140px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .related__icon {
+            font-size: 2.2rem;
+            color: rgba(91, 120, 245, 0.1);
+            transition: all 0.4s var(--ease);
+        }
+
+        .related__card:hover .related__icon {
+            color: rgba(91, 120, 245, 0.22);
+            transform: scale(1.1);
+        }
+
+        .related__body {
+            padding: 20px;
+        }
+
+        .related__badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-family: var(--f-mono);
+            font-size: 0.62rem;
+            color: var(--accent);
+            border: 1px solid var(--accent-border);
+            background: var(--accent-subtle);
+            margin-bottom: 10px;
+        }
+
+        .related__name {
+            font-family: var(--f-serif);
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--text-1);
+            margin-bottom: 6px;
+        }
+
+        .related__desc {
+            font-size: 0.78rem;
+            color: var(--text-3);
+            line-height: 1.6;
+        }
+
+        /* ===== NOT FOUND ===== */
+        .not-found {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 28px;
+        }
+
+        .not-found__code {
+            font-family: var(--f-serif);
+            font-size: 8rem;
+            font-weight: 700;
+            font-style: italic;
+            color: rgba(91, 120, 245, 0.06);
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+
+        .not-found__title {
+            font-family: var(--f-serif);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-1);
+            margin-bottom: 12px;
+        }
+
+        .not-found__desc {
+            font-size: 0.9rem;
+            color: var(--text-3);
+            margin-bottom: 32px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .detail-body {
+                grid-template-columns: 1fr;
+            }
+            .detail-sidebar {
+                position: static;
+            }
+            .related__grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .detail-hero {
+                padding: 100px 0 60px;
+            }
+            .detail-visual {
+                height: 260px;
+                margin: 40px 0;
+            }
+            .detail-visual__icon {
+                font-size: 4rem;
+            }
+            .detail-hero__title {
+                font-size: 1.9rem;
+            }
+            .related__grid {
+                grid-template-columns: 1fr;
+            }
+            .detail-nav__cta {
+                display: none;
+            }
+        }
+    </style>
+    <script>
+        // Mencegah flicker dengan mengecek tema sebelum body dirender
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light' || (!savedTheme && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+            document.documentElement.setAttribute('data-theme', 'light');
+        }
+    </script>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="detail-nav">
+        <div class="container detail-nav__inner">
+            <a href="index.html#portfolio" class="detail-nav__back">
+                <i class="fas fa-arrow-left"></i>
+                Kembali ke Portfolio
+            </a>
+            <a href="index.html" class="detail-nav__logo">hamidiy<span>.dev</span></a>
+            <div class="detail-nav__right">
+                <button class="nav__theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <i class="fas fa-sun" id="themeIcon"></i>
+                </button>
+                <a href="https://wa.me/6281352085633?text=Halo+hamidiy.dev,+saya+tertarik+dengan+project+serupa" class="detail-nav__cta" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    Diskusi Project
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENT (dinamis via JS) -->
+    <div id="projectContent">
+        <!-- Diisi oleh JavaScript -->
+    </div>
+
+    <script>
+    // ================================================================
+    //  DATA SEMUA PROJECT PORTFOLIO
+    // ================================================================
+    const projects = {
+        '1': {
+            id: '1',
+            badge: 'Fullstack',
+            category: 'Web Development',
+            title: 'E-Commerce Platform',
+            shortDesc: 'Marketplace lengkap dengan payment gateway, real-time inventory, admin dashboard, dan analytics terintegrasi.',
+            longDesc: [
+                'Platform e-commerce modern yang dibangun dengan arsitektur fullstack yang skalabel. Dirancang untuk mendukung ribuan produk dan transaksi harian dengan performa tinggi dan pengalaman pengguna yang seamless.',
+                'Sistem ini mengintegrasikan payment gateway Stripe untuk transaksi yang aman, dilengkapi dengan real-time inventory management sehingga stok selalu akurat. Admin dashboard yang komprehensif memudahkan pengelolaan produk, order, dan laporan keuangan dalam satu panel terpusat.',
+            ],
+            icon: 'fa-cart-shopping',
+            tech: ['Next.js', 'Node.js', 'MongoDB', 'Stripe', 'Redis', 'AWS S3', 'TailwindCSS', 'Vercel'],
+            features: [
+                { icon: 'fa-credit-card', title: 'Payment Gateway Integration', desc: 'Integrasi Stripe dengan dukungan kartu kredit, transfer bank, dan e-wallet lokal.' },
+                { icon: 'fa-box', title: 'Real-time Inventory', desc: 'Manajemen stok real-time dengan notifikasi otomatis saat stok hampir habis.' },
+                { icon: 'fa-chart-bar', title: 'Analytics Dashboard', desc: 'Dashboard analitik komprehensif: revenue, conversion rate, top products, dan user behavior.' },
+                { icon: 'fa-magnifying-glass', title: 'Advanced Search & Filter', desc: 'Full-text search dengan Elasticsearch, filter kategori, harga, dan rating dinamis.' },
+                { icon: 'fa-mobile-screen', title: 'Responsive Design', desc: 'UI responsif sempurna di desktop, tablet, maupun smartphone dengan performa optimal.' },
+                { icon: 'fa-lock', title: 'Secure Authentication', desc: 'JWT + refresh token, OAuth2 (Google, Facebook), dan two-factor authentication.' },
+            ],
+            info: {
+                'Durasi Pengerjaan': '3 Minggu',
+                'Tipe Project': 'Fullstack Web App',
+                'Status': 'Selesai ✓',
+                'Harga Range': 'Rp 2.5 – 5 Juta',
+                'Revisi': '3x Gratis',
+            },
+            patternClass: 'pattern-1'
+        },
+        '2': {
+            id: '2',
+            badge: 'IoT',
+            category: 'Internet of Things',
+            title: 'Smart Greenhouse Monitoring',
+            shortDesc: 'Sistem monitoring suhu, kelembaban & soil moisture real-time dengan notifikasi otomatis via Telegram & web dashboard interaktif.',
+            longDesc: [
+                'Sistem IoT terpadu untuk monitoring greenhouse secara real-time. Menggunakan mikrokontroler ESP32 yang menghubungkan berbagai sensor ke cloud, memungkinkan pemantauan kondisi tanaman dari mana saja melalui web dashboard atau notifikasi Telegram.',
+                'Data sensor dikirim via protokol MQTT ke Firebase, kemudian divisualisasikan dalam grafik interaktif real-time. Sistem alarm otomatis akan mengirimkan notifikasi ketika parameter lingkungan (suhu, kelembaban, kadar air tanah) melewati batas threshold yang telah ditentukan.',
+            ],
+            icon: 'fa-temperature-half',
+            tech: ['ESP32', 'MQTT', 'React', 'Firebase', 'Node.js', 'Chart.js', 'Telegram Bot API', 'Arduino IDE'],
+            features: [
+                { icon: 'fa-thermometer-half', title: 'Multi-Sensor Integration', desc: 'DHT22 (suhu & kelembaban), soil moisture sensor, dan LDR untuk intensitas cahaya.' },
+                { icon: 'fa-wifi', title: 'Wireless MQTT Protocol', desc: 'Transmisi data real-time via MQTT dengan latency rendah dan konsumsi daya minimal.' },
+                { icon: 'fa-chart-line', title: 'Real-time Dashboard', desc: 'Web dashboard dengan grafik live data, history log, dan status sensor terkini.' },
+                { icon: 'fa-bell', title: 'Telegram Alert System', desc: 'Notifikasi otomatis via Telegram Bot saat kondisi abnormal terdeteksi.' },
+                { icon: 'fa-database', title: 'Data Logging & Export', desc: 'Penyimpanan data historis di Firebase, bisa diexport ke CSV untuk analisis lanjutan.' },
+                { icon: 'fa-sliders', title: 'Threshold Configuration', desc: 'Konfigurasi batas atas/bawah untuk setiap sensor langsung dari dashboard web.' },
+            ],
+            info: {
+                'Durasi Pengerjaan': '2 Minggu',
+                'Tipe Project': 'IoT + Web Dashboard',
+                'Status': 'Selesai ✓',
+                'Harga Range': 'Rp 800K – 1.5 Juta',
+                'Revisi': '2x Gratis',
+            },
+            patternClass: 'pattern-2'
+        },
+        '3': {
+            id: '3',
+            badge: 'Machine Learning',
+            category: 'AI & Data Science',
+            title: 'Prediksi Harga Saham — LSTM',
+            shortDesc: 'Model deep learning time-series akurasi 94% untuk prediksi pergerakan harga saham, dilengkapi dashboard visualisasi interaktif berbasis web.',
+            longDesc: [
+                'Model prediksi harga saham menggunakan arsitektur Long Short-Term Memory (LSTM) yang dirancang untuk menangkap pola temporal jangka panjang dalam data time-series finansial. Model dilatih pada data historis 5 tahun dengan akurasi prediksi 94% pada data uji.',
+                'Selain model ML, project ini dilengkapi dengan web dashboard interaktif berbasis Flask dan Plotly yang memungkinkan pengguna untuk memilih saham, melihat prediksi ke depan, dan menganalisis tren harga secara visual dengan berbagai indikator teknikal.',
+            ],
+            icon: 'fa-chart-line',
+            tech: ['Python', 'TensorFlow', 'Keras', 'Flask', 'Plotly', 'Pandas', 'NumPy', 'Scikit-learn', 'yFinance'],
+            features: [
+                { icon: 'fa-brain', title: 'LSTM Architecture', desc: 'Model deep learning multi-layer LSTM dengan dropout regularization untuk mencegah overfitting.' },
+                { icon: 'fa-percent', title: '94% Accuracy', desc: 'Akurasi prediksi 94% pada data testing 6 bulan terakhir dengan RMSE yang sangat rendah.' },
+                { icon: 'fa-chart-area', title: 'Interactive Visualization', desc: 'Dashboard Plotly interaktif dengan zoom, hover info, dan comparative chart multi-saham.' },
+                { icon: 'fa-calendar-days', title: 'Multi-Horizon Forecast', desc: 'Prediksi horizon 1 hari, 7 hari, hingga 30 hari ke depan dengan confidence interval.' },
+                { icon: 'fa-gauge', title: 'Technical Indicators', desc: 'RSI, MACD, Bollinger Bands, dan Moving Average terintegrasi dalam analysis dashboard.' },
+                { icon: 'fa-file-code', title: 'Dokumentasi Lengkap', desc: 'Jupyter Notebook terdokumentasi penuh beserta laporan metodologi dan interpretasi model.' },
+            ],
+            info: {
+                'Durasi Pengerjaan': '1.5 Minggu',
+                'Tipe Project': 'Machine Learning + Web',
+                'Status': 'Selesai ✓',
+                'Harga Range': 'Rp 400K – 800K',
+                'Revisi': '2x Gratis',
+            },
+            patternClass: 'pattern-3'
+        },
+        '4': {
+            id: '4',
+            badge: 'Web App',
+            category: 'Sistem Informasi',
+            title: 'Sistem Informasi Klinik',
+            shortDesc: 'Aplikasi manajemen klinik terintegrasi: rekam medis elektronik, antrian otomatis, manajemen pasien, dan laporan keuangan.',
+            longDesc: [
+                'Sistem informasi manajemen klinik yang komprehensif, dibangun dengan Laravel dan Livewire untuk pengalaman yang responsif seperti SPA tanpa kompleksitas frontend framework penuh. Mencakup seluruh workflow operasional klinik dari registrasi pasien hingga pelaporan keuangan.',
+                'Fitur unggulan meliputi Electronic Medical Record (EMR) yang tersimpan aman, sistem antrian otomatis dengan nomor antrian digital, manajemen jadwal dokter, dan dashboard laporan keuangan terintegrasi dengan visualisasi Chart.js untuk analisis performa klinik.',
+            ],
+            icon: 'fa-hospital',
+            tech: ['Laravel', 'MySQL', 'Livewire', 'Alpine.js', 'Chart.js', 'Tailwind CSS', 'Laravel Breeze', 'PDF Generator'],
+            features: [
+                { icon: 'fa-file-medical', title: 'Electronic Medical Record', desc: 'Rekam medis elektronik terintegrasi dengan riwayat kunjungan, diagnosa, dan resep digital.' },
+                { icon: 'fa-list-ol', title: 'Sistem Antrian Otomatis', desc: 'Antrian digital dengan nomor urut otomatis, estimasi waktu tunggu, dan display monitor.' },
+                { icon: 'fa-user-plus', title: 'Manajemen Pasien', desc: 'Database pasien lengkap dengan pencarian cepat, riwayat medis, dan kartu identitas pasien.' },
+                { icon: 'fa-calendar-check', title: 'Jadwal Dokter', desc: 'Manajemen jadwal praktek dokter, absensi, dan booking appointment online.' },
+                { icon: 'fa-receipt', title: 'Kasir & Billing', desc: 'Sistem kasir terintegrasi dengan invoice otomatis, metode pembayaran fleksibel, dan struk digital.' },
+                { icon: 'fa-chart-pie', title: 'Laporan Keuangan', desc: 'Dashboard laporan harian, bulanan, dan tahunan dengan grafik interaktif Chart.js.' },
+            ],
+            info: {
+                'Durasi Pengerjaan': '3 Minggu',
+                'Tipe Project': 'Web Application',
+                'Status': 'Selesai ✓',
+                'Harga Range': 'Rp 1.5 – 3 Juta',
+                'Revisi': '3x Gratis',
+            },
+            patternClass: 'pattern-4'
+        }
+    };
+
+    // ================================================================
+    //  PATTERN BACKGROUNDS (REALISTIC IMAGES)
+    // ================================================================
+    const patterns = {
+        'pattern-1': `url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat`,
+        'pattern-2': `url('https://images.unsplash.com/photo-1530836369250-ef71a3f5e4bf?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat`,
+        'pattern-3': `url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat`,
+        'pattern-4': `url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat`
+    };
+
+    // ================================================================
+    //  RENDER FUNGSI
+    // ================================================================
+    function getRelatedProjects(currentId) {
+        return Object.values(projects).filter(p => p.id !== currentId).slice(0, 3);
+    }
+
+    function renderProject(project) {
+        const related = getRelatedProjects(project.id);
+        const patternBg = patterns[project.patternClass] || patterns['pattern-1'];
+
+        // Update page title
+        document.title = `${project.title} — hamidiy.dev`;
+
+        const featuresHTML = project.features.map(f => `
+            <div class="detail-feature anim">
+                <div class="detail-feature__icon"><i class="fas ${f.icon}"></i></div>
+                <div class="detail-feature__text">
+                    <h4>${f.title}</h4>
+                    <p>${f.desc}</p>
+                </div>
+            </div>
+        `).join('');
+
+        const techHTML = project.tech.map(t => `<span class="detail-tech-pill">${t}</span>`).join('');
+
+        const infoHTML = Object.entries(project.info).map(([k, v]) => `
+            <div class="detail-info-row">
+                <span class="label">${k}</span>
+                <span class="value">${v}</span>
+            </div>
+        `).join('');
+
+        const longDescHTML = project.longDesc.map(p => `<p>${p}</p>`).join('');
+
+        const relatedHTML = related.map(r => `
+            <a href="project-detail.html?id=${r.id}" class="related__card anim">
+                <div class="related__visual" style="background: ${patterns[r.patternClass]};">
+                    <i class="fas ${r.icon} related__icon"></i>
+                </div>
+                <div class="related__body">
+                    <span class="related__badge">${r.badge}</span>
+                    <h3 class="related__name">${r.title}</h3>
+                    <p class="related__desc">${r.shortDesc.substring(0, 80)}…</p>
+                </div>
+            </a>
+        `).join('');
+
+        document.getElementById('projectContent').innerHTML = `
+            <!-- HERO -->
+            <section class="detail-hero">
+                <div class="detail-hero__bg">
+                    <div class="detail-hero__orb detail-hero__orb--1"></div>
+                    <div class="detail-hero__orb detail-hero__orb--2"></div>
+                </div>
+                <div class="container detail-hero__content">
+                    <div class="detail-hero__breadcrumb anim">
+                        <a href="index.html">Beranda</a>
+                        <i class="fas fa-chevron-right"></i>
+                        <a href="index.html#portfolio">Portfolio</a>
+                        <i class="fas fa-chevron-right"></i>
+                        <span>${project.title}</span>
+                    </div>
+                    <div class="detail-hero__badge anim">
+                        <span class="detail-hero__badge-dot"></span>
+                        ${project.category}
+                    </div>
+                    <h1 class="detail-hero__title anim ad1">${project.title}</h1>
+                    <p class="detail-hero__desc anim ad2">${project.shortDesc}</p>
+                    <div class="detail-hero__meta anim ad3">
+                        <span class="detail-meta-chip"><i class="fas fa-clock"></i>${project.info['Durasi Pengerjaan']}</span>
+                        <span class="detail-meta-chip"><i class="fas fa-layer-group"></i>${project.info['Tipe Project']}</span>
+                        <span class="detail-meta-chip"><i class="fas fa-circle-check"></i>${project.info['Status']}</span>
+                    </div>
+                    <div class="detail-hero__actions anim ad4">
+                        <a href="https://wa.me/6281352085633?text=Halo+hamidiy.dev,+saya+tertarik+dengan+project+${encodeURIComponent(project.title)}" class="btn btn--primary" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Pesan Project Serupa
+                        </a>
+                        <a href="index.html#portfolio" class="btn btn--outline">
+                            Lihat Portfolio Lain
+                            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M12 4H6M12 4V10"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VISUAL BANNER -->
+            <div class="container">
+                <div class="detail-visual anim">
+                    <div class="detail-visual__inner">
+                        <div class="detail-visual__pattern" style="background: ${patternBg};"></div>
+                        <i class="fas ${project.icon} detail-visual__icon"></i>
+                        <div class="detail-visual__overlay"></div>
+                        <span class="detail-visual__badge">${project.badge}</span>
+                        <span class="detail-visual__label">hamidiy.dev — ${project.category}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BODY CONTENT -->
+            <div class="container">
+                <div class="detail-body">
+                    <!-- MAIN CONTENT -->
+                    <div class="detail-main">
+                        <div class="detail-section anim">
+                            <h2 class="detail-section__title">Tentang Project</h2>
+                            ${longDescHTML}
+                        </div>
+                        <div class="detail-section">
+                            <h2 class="detail-section__title anim">Fitur Utama</h2>
+                            <div class="detail-features">${featuresHTML}</div>
+                        </div>
+                    </div>
+
+                    <!-- SIDEBAR -->
+                    <aside class="detail-sidebar">
+                        <div class="detail-card anim">
+                            <div class="detail-card__title">Tech Stack</div>
+                            <div class="detail-tech-list">${techHTML}</div>
+                        </div>
+                        <div class="detail-card anim ad1">
+                            <div class="detail-card__title">Info Project</div>
+                            ${infoHTML}
+                        </div>
+                        <a href="https://wa.me/6281352085633?text=Halo+hamidiy.dev,+saya+tertarik+dengan+project+${encodeURIComponent(project.title)}" class="detail-sidebar__cta anim ad2" target="_blank">
+                            <i class="fab fa-whatsapp"></i>
+                            Diskusi Project Ini
+                        </a>
+                    </aside>
+                </div>
+            </div>
+
+            <!-- RELATED PROJECTS -->
+            <section class="related">
+                <div class="container">
+                    <div class="related__header anim">
+                        <p class="section__tag">Lainnya</p>
+                        <h2 class="related__title">Project <em style="font-weight:400; font-style:italic; color:var(--text-3)">Terkait</em></h2>
+                    </div>
+                    <div class="related__grid">${relatedHTML}</div>
+                </div>
+            </section>
+
+            <!-- FOOTER MINI -->
+            <footer style="border-top: 1px solid var(--border); padding: 28px 0; text-align:center;">
+                <div class="container">
+                    <span style="font-family: var(--f-mono); font-size: 0.72rem; color: var(--text-5);">
+                        &copy; 2026 hamidiy.dev — Premium IT & Development Services
+                    </span>
+                </div>
+            </footer>
+        `;
+
+        // Init scroll reveal
+        initScrollReveal();
+    }
+
+    function renderNotFound() {
+        document.getElementById('projectContent').innerHTML = `
+            <div class="not-found">
+                <div class="not-found__code">404</div>
+                <h1 class="not-found__title">Project Tidak Ditemukan</h1>
+                <p class="not-found__desc">Project yang kamu cari tidak ada atau sudah dihapus.</p>
+                <a href="index.html#portfolio" class="btn btn--primary">
+                    <i class="fas fa-arrow-left"></i>
+                    Kembali ke Portfolio
+                </a>
+            </div>
+        `;
+    }
+
+    // ================================================================
+    //  SCROLL REVEAL
+    // ================================================================
+    function initScrollReveal() {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.06, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.anim').forEach(el => observer.observe(el));
+    }
+
+    // ================================================================
+    //  ROUTER — Baca URL param ?id=
+    // ================================================================
+    (function init() {
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id');
+        const project = projects[id];
+        if (project) {
+            renderProject(project);
+        } else {
+            renderNotFound();
+        }
+    })();
+
+    // ================================================================
+    //  THEME TOGGLE
+    // ================================================================
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    
+    // Set initial icon based on current theme from the head script
+    if (document.documentElement.getAttribute('data-theme') === 'light') {
+        themeIcon.classList.replace('fa-sun', 'fa-moon');
+    }
+
+    themeToggle.addEventListener('click', () => {
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        if (isLight) {
+            document.documentElement.removeAttribute('data-theme');
+            localStorage.setItem('theme', 'dark');
+            themeIcon.classList.replace('fa-moon', 'fa-sun');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+            localStorage.setItem('theme', 'light');
+            themeIcon.classList.replace('fa-sun', 'fa-moon');
+        }
+    });
+    </script>
+</body>
+</html>
